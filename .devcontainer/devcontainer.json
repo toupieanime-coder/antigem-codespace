@@ -1,16 +1,24 @@
-
 {
   "name": "AntiGem Cloud",
   "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "forwardPorts": [8080],
+  "forwardPorts": [
+    8080,
+    8765
+  ],
   "portsAttributes": {
     "8080": {
       "label": "AntiGem WebSocket",
       "protocol": "http",
       "visibility": "public",
       "onAutoForward": "silent"
+    },
+    "8765": {
+      "label": "Kaggle Render Controller",
+      "protocol": "http",
+      "visibility": "public",
+      "onAutoForward": "silent"
     }
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
-  "postStartCommand": "sudo service supervisor start && sudo supervisorctl reread && sudo supervisorctl update"
+  "postStartCommand": "bash .devcontainer/post-start.sh"
 }
